@@ -22,4 +22,4 @@ static/uploads/*
 *.tmp
 .vscode/
 .idea/
-.DS_Store
+.DS_Storestatic/uploads/
