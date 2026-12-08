@@ -120,7 +120,7 @@
 .metricas strong,
 .card.mini strong {
     font-size: 1.25rem;
-    color: var(--verde-900);
+    color: var(--texto);
 }
 
 .metricas small,

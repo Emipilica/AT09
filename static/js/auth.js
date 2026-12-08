@@ -12,18 +12,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    document.querySelectorAll("input[type='password'][data-caps]").forEach(campo => {
-        const aviso = document.getElementById(campo.dataset.caps);
-        if (!aviso) return;
+    const verificarCapsLock = evento => {
+    const ativado = evento.getModifierState("CapsLock");
 
-        const verificarCapsLock = evento => {
-            aviso.hidden = !evento.getModifierState("CapsLock");
-        };
+    aviso.hidden = !ativado;
+    aviso.style.display = ativado ? "block" : "none";
+};
 
-        campo.addEventListener("keydown", verificarCapsLock);
-        campo.addEventListener("keyup", verificarCapsLock);
-        campo.addEventListener("blur", () => { aviso.hidden = true; });
-    });
+campo.addEventListener("keydown", verificarCapsLock);
+campo.addEventListener("keyup", verificarCapsLock);
+
+campo.addEventListener("blur", () => {
+    aviso.hidden = true;
+    aviso.style.display = "none";
+});
 
     const botaoMenu = document.querySelector("[data-menu-toggle]");
     const menu = document.getElementById("menu-principal");
